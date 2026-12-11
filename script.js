@@ -148,5 +148,58 @@ function handleImageUpload(input) {
     }
 }
 
+// Initialize password toggles
+function initPasswordToggles() {
+    // Login form toggle
+    const loginPassword = document.getElementById('loginPassword');
+    const loginToggle = document.querySelector('#loginForm .toggle-password.eye');
+    
+    if (loginPassword && loginToggle) {
+        loginToggle.style.display = 'block';
+        loginToggle.addEventListener('click', function() {
+            if (loginPassword.type === 'password') {
+                loginPassword.type = 'text';
+                this.innerHTML = '<span>🙈</span>';
+            } else {
+                loginPassword.type = 'password';
+                this.innerHTML = '<span>👁️</span>';
+            }
+        });
+    }
+
+    // Recovery form toggles
+    const recoveryPassword = document.getElementById('recoveryPassword');
+    const recoveryToggle = document.querySelector('#recoveryModal .toggle-password.eye');
+    
+    if (recoveryPassword && recoveryToggle) {
+        recoveryToggle.style.display = 'block';
+        recoveryToggle.addEventListener('click', function() {
+            if (recoveryPassword.type === 'password') {
+                recoveryPassword.type = 'text';
+                this.innerHTML = '<span>🙈</span>';
+            } else {
+                recoveryPassword.type = 'password';
+                this.innerHTML = '<span>👁️</span>';
+            }
+        });
+    }
+
+    const recoveryConfirmPassword = document.getElementById('recoveryConfirmPassword');
+    const confirmToggle = document.querySelector('#recoveryModal .toggle-password.eye:nth-of-type(2)');
+    
+    if (recoveryConfirmPassword && confirmToggle) {
+        confirmToggle.style.display = 'block';
+        confirmToggle.addEventListener('click', function() {
+            if (recoveryConfirmPassword.type === 'password') {
+                recoveryConfirmPassword.type = 'text';
+                this.innerHTML = '<span>🙈</span>';
+            } else {
+                recoveryConfirmPassword.type = 'password';
+                this.innerHTML = '<span>👁️</span>';
+            }
+        });
+    }
+}
+
 // Toggle like
 function toggleLike(event, postId) {

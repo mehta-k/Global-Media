@@ -45,7 +45,7 @@
             max-width: 420px;
             width: 100%;
             padding: 2rem;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+            box-shadow: 0 20px 60x rgba(0, 0, 0, 0.22);
         }
 
         .auth-theme-toggle {
@@ -86,33 +86,24 @@
             font-size: 1rem;
             display: flex;
             align-items: center;
-        }
-
-        .password-toggle {
             position: relative;
-            padding-right: 3rem;
         }
 
-        .toggle-password {
+        .auth-form input::after {
+            content: '';
             position: absolute;
-            right: 0.5rem;
-            padding: 0.5rem;
-            background: transparent;
-            border: none;
-            color: var(--text-secondary);
-            cursor: pointer;
-            font-size: 1.2rem;
-            width: auto;
+            right: 10px;
+            width: 20px;
+            height: 20px;
+            background: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M12.9 2.6l2.8 2.8a2 2 0 01-2.8 2.8L12.9 5.4a2 2 0 00-2-.6z"/><path fill-rule="evenodd" d="M2 2a2 2 0 00-2 2v4a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H4zm3.6 6.1l2.8 2.8a2 2 0 01-2.8 2.8L5.6 12.9a2 2 0 01-.6-2.8l2.8-2.8z"/><path fill-rule="evenodd" d="M2 2a2 2 0 002 2v4a2 2 0 00-2 2H4a2 2 0 00-2-2V4a2 2 0 002-2zm6.2 1.4l2.8 2.8a2 2 0 01-2.8 2.8L12.9 5.6a2 2 0 01-.6-2.8l-2.8-2.8z"/></svg>') no-repeat right 8px center;
+            background-size: 16px 16px;
+            padding-right: 30px;
         }
 
-        .toggle-password:hover {
-            color: var(--primary-color);
-        }
-
-        .eye-open,
-        .eye-closed {
-            display: inline-block;
-            transition: display 0.2s;
+        .auth-form input[type="text"]::after {
+            background: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M12.9 2.6l2.8 2.8a2 2 0 01-2.8 2.8L12.9 5.4a2 2 0 00-2-.6z"/><path fill-rule="evenodd" d="M2 2a2 2 0 00-2 2v4a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H4zm3.6 6.1l2.8 2.8a2 2 0 01-2.8 2.8L5.6 12.9a2 2 0 01-.6-2.8l2.8-2.8z"/><path fill-rule="evenodd" d="M2 2a2 2 0 002 2v4a2 2 0 00-2 2H4a2 2 0 00-2-2V4a2 2 0 002-2zm6.2 1.4l2.8 2.8a2 2 0 01-2.8 2.8L12.9 5.6a2 2 0 01-.6-2.8l-2.8-2.8z"/></svg>') no-repeat right 8px center;
+            background-size: 16px 16px;
+            padding-right: 30px;
         }
 
         .auth-form button {
@@ -255,13 +246,10 @@
             <p>Login to enter your social feed</p>
             <form id="loginForm" class="auth-form">
                 <input type="text" id="loginUsername" placeholder="Username" required>
-                <div class="password-toggle">
-                <input type="password" id="loginPassword" placeholder="Password" required>
-                <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')" aria-label="Toggle password visibility">
-                    <span class="eye-open">👁️</span>
-                    <span class="eye-closed">🙈</span>
+                <input type="password" id="loginPassword" placeholder="Password" required style="padding-right: 30px;">
+                <button type="button" class="toggle-password eye" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); background: transparent; border: none; padding: 0; width: 24px; height: 24px; color: var(--text-secondary); cursor: pointer; font-size: 1.2rem; display: none;" aria-label="Toggle password visibility">
+                    <span>👁️</span>
                 </button>
-            </div>
                 <div class="forgot-link">
                     <button type="button" id="forgotPasswordBtn">Forgot password?</button>
                 </div>
@@ -286,22 +274,15 @@
             <p style="color: var(--text-secondary); margin-bottom: 1rem;">Use your username to reset your password locally.</p>
             <label for="recoveryUsername">Username</label>
             <input type="text" id="recoveryUsername" placeholder="Enter your username">
-            <label for="recoveryPassword" style="display:block; margin-top: 1rem;">New Password</label>
-            <div class="password-toggle">
-                <input type="password" id="recoveryPassword" placeholder="Enter a new password">
-                <button type="button" class="toggle-password" onclick="togglePassword('recoveryPassword')" aria-label="Toggle password visibility">
-                    <span class="eye-open">👁️</span>
-                    <span class="eye-closed">🙈</span>
-                </button>
-            </div>
+            <input type="password" id="recoveryPassword" placeholder="Enter a new password" style="padding-right: 30px;">
+            <button type="button" class="toggle-password eye" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); background: transparent; border: none; padding: 0; width: 24px; height: 24px; color: var(--text-secondary); cursor: pointer; font-size: 1.2rem; display: none;" aria-label="Toggle password visibility">
+                <span>👁️</span>
+            </button>
             <label for="recoveryConfirmPassword" style="display:block; margin-top: 1rem;">Confirm Password</label>
-            <div class="password-toggle">
-                <input type="password" id="recoveryConfirmPassword" placeholder="Confirm the new password">
-                <button type="button" class="toggle-password" onclick="togglePassword('recoveryConfirmPassword')" aria-label="Toggle password visibility">
-                    <span class="eye-open">👁️</span>
-                    <span class="eye-closed">🙈</span>
-                </button>
-            </div>
+            <input type="password" id="recoveryConfirmPassword" placeholder="Confirm the new password" style="padding-right: 30px;">
+            <button type="button" class="toggle-password eye" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); background: transparent; border: none; padding: 0; width: 24px; height: 24px; color: var(--text-secondary); cursor: pointer; font-size: 1.2rem; display: none;" aria-label="Toggle password visibility">
+                <span>👁️</span>
+            </button>
             <div id="recoveryMessage" class="login-error" style="margin-top: 0.75rem;"></div>
             <button type="button" id="recoverPasswordBtn">Reset Password</button>
         </div>
@@ -391,6 +372,62 @@
     </div>
 
     <script>
+        // Password toggle functionality
+        function initPasswordToggles() {
+            // Login form toggle
+            const loginPassword = document.getElementById('loginPassword');
+            const loginToggle = document.querySelector('#loginForm .toggle-password.eye');
+            
+            if (loginPassword && loginToggle) {
+                loginToggle.style.display = 'block';
+                loginToggle.addEventListener('click', function() {
+                    if (loginPassword.type === 'password') {
+                        loginPassword.type = 'text';
+                        this.innerHTML = '<span>🙈</span>';
+                    } else {
+                        loginPassword.type = 'password';
+                        this.innerHTML = '<span>👁️</span>';
+                    }
+                });
+            }
+
+            // Recovery form toggles
+            const recoveryPassword = document.getElementById('recoveryPassword');
+            const recoveryToggle = document.querySelector('#recoveryModal .toggle-password.eye');
+            
+            if (recoveryPassword && recoveryToggle) {
+                recoveryToggle.style.display = 'block';
+                recoveryToggle.addEventListener('click', function() {
+                    if (recoveryPassword.type === 'password') {
+                        recoveryPassword.type = 'text';
+                        this.innerHTML = '<span>🙈</span>';
+                    } else {
+                        recoveryPassword.type = 'password';
+                        this.innerHTML = '<span>👁️</span>';
+                    }
+                });
+            }
+
+            const recoveryConfirmPassword = document.getElementById('recoveryConfirmPassword');
+            const confirmToggle = document.querySelector('#recoveryModal .toggle-password.eye:nth-of-type(2)');
+            
+            if (recoveryConfirmPassword && confirmToggle) {
+                confirmToggle.style.display = 'block';
+                confirmToggle.addEventListener('click', function() {
+                    if (recoveryConfirmPassword.type === 'password') {
+                        recoveryConfirmPassword.type = 'text';
+                        this.innerHTML = '<span>🙈</span>';
+                    } else {
+                        recoveryConfirmPassword.type = 'password';
+                        this.innerHTML = '<span>👁️</span>';
+                    }
+                });
+            }
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', initPasswordToggles);
+
         const authGate = document.getElementById('authGate');
         const appShell = document.getElementById('appShell');
         const loginForm = document.getElementById('loginForm');
@@ -463,7 +500,7 @@
 
         document.querySelectorAll('[data-social]').forEach((button) => {
             button.addEventListener('click', () => {
-                if (button.dataset.social === 'google') {
+                if (buttonDataset = button.dataset.social === 'google') {
                     // Real "Sign in with Google" → full-page OAuth redirect.
                     window.location.href = '/api/auth/google';
                 }
@@ -538,8 +575,7 @@
         // Surface errors returned by the Google OAuth redirect (e.g. auth_error).
         (function showAuthError() {
             const err = new URLSearchParams(window.location.search).get('auth_error');
-            if (err && loginError) {
-                const messages = {
+            if (err && loginError) {                const messages = {
                     access_denied: 'Google sign-in was cancelled.',
                     missing_code: 'Google sign-in failed (missing code).',
                     state_mismatch: 'Google sign-in failed (state mismatch).',
