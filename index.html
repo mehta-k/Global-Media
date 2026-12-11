@@ -499,6 +499,41 @@
         checkSession();
     </script>
 
+    <script>
+        // Only init dark mode when appShell is visible (after login)
+        document.addEventListener('DOMContentLoaded', () => {
+            const authGate = document.getElementById('authGate');
+            const appShell = document.getElementById('appShell');
+            const toggle = document.querySelector('.dark-mode-toggle');
+            
+            if (!toggle) return;
+            
+            // Only apply dark mode if appShell is currently visible
+            if (appShell.style.display !== 'none') {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const savedMode = localStorage.getItem('darkMode');
+                const isDarkMode = savedMode ? savedMode === 'enabled' : prefersDark;
+                
+                if (isDarkMode) {
+                    document.body.classList.add('dark-mode');
+                } else {
+                    document.body.classList.remove('dark-mode');
+                }
+                
+                // Update toggle text
+                toggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            }
+            
+            // Override toggle click to only work when appShell is visible
+            toggle.addEventListener('click', () => {
+                if (appShell.style.display === 'none') return;
+                
+                const enabled = document.body.classList.toggle('dark-mode');
+                localStorage.setItem('darkMode', enabled ? 'enabled' : 'disabled');
+                toggle.textContent = enabled ? '☀️' : '🌙';
+            });
+        });
+    </script>
     <script src="theme.js"></script>
 </body>
 </html>

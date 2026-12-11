@@ -2,6 +2,12 @@ function initDarkMode() {
     const toggles = document.querySelectorAll('.dark-mode-toggle');
     if (!toggles.length) return;
 
+    const authGate = document.getElementById('authGate');
+    const appShell = document.getElementById('appShell');
+    
+    // Only init dark mode when appShell is visible (after login)
+    if (appShell && appShell.style.display === 'none') return;
+
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     const savedMode = localStorage.getItem('darkMode');
     const isDarkMode = savedMode ? savedMode === 'enabled' : prefersDark;
