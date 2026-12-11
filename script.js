@@ -115,3 +115,38 @@ function createPostElement(post) {
         </div>
     `;
 }
+
+// Handle image upload preview
+function handleImageUpload(input) {
+    const file = input.files[0];
+    if (!file) return;
+    
+    // Only allow images
+    if (!file.type.startsWith('image/')) {
+        alert('Please select an image file.');
+        input.value = '';
+        return;
+    }
+    
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const preview = document.getElementById('postImagePreview');
+        if (preview) {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+        }
+    };
+    reader.readAsDataURL(file);
+    
+    // Auto-submit the form when image is selected
+    const form = input.closest('form');
+    if (form) {
+        const postBtn = form.querySelector('#postBtn');
+        if (postBtn) {
+            setTimeout(() => postBtn.click(), 100);
+        }
+    }
+}
+
+// Toggle like
+function toggleLike(event, postId) {
