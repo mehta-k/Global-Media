@@ -3,81 +3,204 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Your Profile | Global Media</title>
+    <title>Create Profile | Global Media</title>
     <link rel="stylesheet" href="styles.css">
     <script src="api.js"></script>
     <style>
-        .signup-container {
+        :root {
+            --primary-color: #FE7F2D;
+            --secondary-color: #1A1A2E;
+            --accent-color: #1DA1F2;
+            --accent-secondary: #FF6B6B;
+            --bg-dark: #0B0B1A;
+            --bg-card: #16162A;
+            --bg-input: #0F0F23;
+            --border-color: #FE7F2D;
+            --text-primary: #F0F0F0;
+            --text-secondary: #8888A0;
+            --success-color: #06D6A0;
+            --error-color: #FF006E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #233D4D 0%, #FE7F2D 100%);
-            padding: 1rem;
+            line-height: 1.5;
         }
 
-        .signup-box {
-            background: var(--bg-primary);
-            border-radius: 20px;
-            padding: 2.5rem;
-            max-width: 500px;
+        body.dark-mode {
+            --bg-primary: #0B0B1A;
+            --bg-card: #16162A;
+            --bg-input: #0F0F23;
+            --border-color: #FE7F2D;
+            --text-primary: #F0F0F0;
+            --text-secondary: #8888A0;
+        }
+
+        /* Cyberpunk gradient background */
+        .bg-gradient {
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(29, 161, 242, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(254, 127, 45, 0.15) 0%, transparent 50%),
+                linear-gradient(135deg, #0b0b1a 0%, #1a1a2e 100%);
+            z-index: -1;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: -1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter name='noise'%3E%3CfeTurbulence type='fractal' baseFrequency='0.9' numOctaves='4' seed='42'/%3E%3C/filter%3E%3Crect width='256' height='256' fill='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* Cyberpunk neon accents */
+        .neon-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+            margin: 2rem 0;
+        }
+
+        .neon-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            backdrop-filter: blur(20px);
+        }
+
+        .neon-input {
             width: 100%;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(10px);
+            padding: 0.875rem 1.25rem;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--text-primary);
+            background: var(--bg-input);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.3s ease;
         }
 
-        .signup-box h1 {
+        .neon-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .neon-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(254, 127, 45, 0.3), 0 0 30px rgba(29, 161, 242, 0.2);
+            background: var(--bg-primary);
+        }
+
+        .neon-input.error {
+            border-color: var(--error-color);
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.3);
+        }
+
+        .neon-input.valid {
+            border-color: var(--success-color);
+            box-shadow: 0 0 20px rgba(6, 214, 160, 0.2);
+        }
+
+        .neon-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .neon-text {
+            font-size: 1.5rem;
+            font-weight: 700;
             background: var(--gradient-1);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            text-align: center;
-            margin-bottom: 0.5rem;
-            font-size: 2rem;
+            letter-spacing: 1px;
         }
 
-        .signup-box p {
-            text-align: center;
+        .neon-subtext {
+            font-size: 0.875rem;
             color: var(--text-secondary);
-            margin-bottom: 2rem;
+        }
+
+        .neon-button {
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neon-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .neon-button:hover::before {
+            transform: translateX(100%);
+        }
+
+        .neon-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(254, 127, 45, 0.3), 0 0 35px rgba(254, 127, 45, 0.2);
+        }
+
+        .neon-button:active {
+            transform: translateY(0);
+        }
+
+        .neon-button:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        .neon-button.cancel {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .neon-button.cancel:hover {
+            background: var(--bg-input);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
         }
 
         .form-group {
             margin-bottom: 1.5rem;
         }
 
-        .form-group label {
+        .form-group .error-msg {
+            color: var(--error-color);
+            font-size: 0.8rem;
+            margin-top: 0.35rem;
             display: block;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--text-primary);
-            font-size: 0.95rem;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            font-size: 1rem;
-            font-family: inherit;
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-            transition: all 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 15px rgba(255, 0, 0, 0.18);
-            background: var(--bg-primary);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 80px;
         }
 
         .form-row {
@@ -87,40 +210,28 @@
         }
 
         .avatar-preview {
-            width: 100px;
-            height: 100px;
+            width: 80px;
+            height: 80px;
             border-radius: 50%;
             margin: 1rem auto;
             background: var(--gradient-1);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.5rem;
-            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.18);
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(254, 0, 110, 0.18);
+            border: 2px solid var(--border-color);
         }
 
-        .submit-btn {
-            width: 100%;
-            padding: 1rem;
-            background: var(--gradient-1);
-            color: white;
-            border: none;
+        .success-msg {
+            background: rgba(6, 214, 160, 0.1);
+            border: 2px solid var(--success-color);
+            color: var(--success-color);
+            padding: 1rem 1.5rem;
             border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.18);
-            margin-top: 1rem;
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.25);
-        }
-
-        .submit-btn:active {
-            transform: translateY(0);
+            margin: 1rem 0;
+            font-weight: 600;
+            display: none;
         }
 
         .back-link {
@@ -139,160 +250,212 @@
             text-decoration: underline;
         }
 
-        .emoji-picker {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            padding: 0.75rem;
-            background: var(--bg-secondary);
-            border-radius: 8px;
-            margin-top: 0.5rem;
+        @media (max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
         }
 
-        .emoji-btn {
-            width: 2.5rem;
-            height: 2.5rem;
-            border: 2px solid transparent;
-            background: white;
-            border-radius: 8px;
-            font-size: 1.3rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .emoji-btn:hover,
-        .emoji-btn.selected {
-            border-color: var(--primary-color);
-            transform: scale(1.1);
-        }
-
-        .error-msg {
-            color: #FF006E;
-            font-size: 0.85rem;
-            margin-top: 0.25rem;
-        }
-
-        .success-msg {
-            background: rgba(6, 214, 160, 0.1);
-            border: 2px solid #06D6A0;
-            color: #06D6A0;
-            padding: 1rem;
-            border-radius: 12px;
-            margin-bottom: 1.5rem;
-            text-align: center;
-            font-weight: 600;
+        @media (max-width: 360px) {
+            .neon-button {
+                padding: 0.75rem 1.25rem;
+                font-size: 0.9rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="signup-container">
-        <div class="signup-box">
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+    <div class="bg-gradient">
+        <div class="noise-overlay"></div>
+    </div>
+
+    <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem;">
+        <div class="neon-box" style="max-width: 420px; width: 100%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
                 <div>
-                    <h1>Create Profile</h1>
-                    <p>Join Global Media and share your story</p>
+                    <h1 class="neon-text">Create Profile</h1>
+                    <p class="neon-subtext">Join Global Media and share your story</p>
                 </div>
                 <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle dark mode">🌙</button>
             </div>
 
             <form id="signupForm">
                 <div class="form-group">
-                    <label for="fullName">Full Name *</label>
-                    <input type="text" id="fullName" name="fullName" placeholder="Enter your name" required>
+                    <label class="neon-label" for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" class="neon-input" placeholder="Enter your full name" required>
                     <div class="error-msg" id="nameError"></div>
                 </div>
 
                 <div class="form-group">
-                    <label for="username">Username *</label>
-                    <input type="text" id="username" name="username" placeholder="@username" required>
+                    <label class="neon-label" for="username">Username *</label>
+                    <input type="text" id="username" class="neon-input" placeholder="@username" required>
+                    <small style="display:block; color: var(--text-secondary); margin-top: 0.35rem; font-size: 0.8rem;">
+                        At least 3 characters, letters, numbers and underscores only
+                    </small>
                     <div class="error-msg" id="usernameError"></div>
                 </div>
 
                 <div class="form-group">
-                    <label for="email">Email (optional, for account recovery)</label>
-                    <input type="email" id="email" name="email" placeholder="you@example.com">
+                    <label class="neon-label" for="email">Email (optional, for account recovery)</label>
+                    <input type="email" id="email" class="neon-input" placeholder="you@example.com">
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="password">Password *</label>
-                        <input type="password" id="password" name="password" placeholder="Create password" required>
+                        <label class="neon-label" for="password">Password *</label>
+                        <input type="password" id="password" class="neon-input" placeholder="Create password" required>
                         <small style="display:block; color: var(--text-secondary); margin-top: 0.35rem; font-size: 0.8rem;">
-                            At least 8 characters, with upper + lower case and a number.
+                            Minimum 8 characters, at least one uppercase letter, one lowercase letter, and one number
                         </small>
                     </div>
                     <div class="form-group">
-                        <label for="confirmPassword">Confirm Password *</label>
-                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" required>
+                        <label class="neon-label" for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" class="neon-input" placeholder="Confirm password" required>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="mobileNumber">Mobile Number for Verification *</label>
-                    <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="e.g. +1 234 567 8900" required>
+                    <label class="neon-label" for="mobileNumber">Mobile Number *</label>
+                    <input type="tel" id="mobileNumber" class="neon-input" placeholder="+1 234 567 8900" required>
+                    <small style="display:block; color: var(--text-secondary); margin-top: 0.35rem; font-size: 0.8rem;">
+                        Required for account verification
+                    </small>
                 </div>
 
-                <button type="submit" class="submit-btn">Create Account ✨</button>
+                <button type="submit" class="neon-button">Create Account ✨</button>
+                <button type="button" class="neon-button cancel" onclick="window.location.href='index.html'">Cancel</button>
             </form>
 
-            <div style="display: grid; gap: 0.75rem; margin-top: 1.25rem;">
-                <button type="button" id="googleSocialBtn" class="submit-btn" style="margin-top: 0; background: #FFFFFF; color: #1DA1F2; border: 1px solid var(--border-color); box-shadow: none;">🔵 Continue with Google</button>
+            <div class="success-msg" id="successMsg">
+                Account created successfully! Redirecting to login...
             </div>
 
-            <div class="back-link">
-                <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">Already have a profile? 
-                    <a href="index.html">Go to Home</a>
-                </p>
+            <div class="form-row" style="margin-top: 1rem; gap: 0.5rem;">
+                <button type="button" style="background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.8rem;">Already have a profile? Login</button>
             </div>
         </div>
     </div>
 
     <script>
         const signupForm = document.getElementById('signupForm');
-        const googleSocialBtn = document.getElementById('googleSocialBtn');
+        const successMsg = document.getElementById('successMsg');
+        const nameError = document.getElementById('nameError');
+        const usernameError = document.getElementById('usernameError');
 
-        googleSocialBtn.addEventListener('click', () => { window.location.href = '/api/auth/google'; });
+        // Password strength validation
+        function validatePassword(password) {
+            const hasMinLength = password.length >= 8;
+            const hasUpperCase = /[A-Z]/.test(password);
+            const hasLowerCase = /[a-z]/.test(password);
+            const hasNumber = /[0-9]/.test(password);
+            
+            return {
+                isValid: hasMinLength && hasUpperCase && hasLowerCase && hasNumber,
+                messages: {
+                    minLength: password.length < 8 ? 'Password must be at least 8 characters' : '',
+                    noUpperCase: !hasUpperCase ? 'Password must contain at least one uppercase letter' : '',
+                    noLowerCase: !hasLowerCase ? 'Password must contain at least one lowercase letter' : '',
+                    noNumber: !hasNumber ? 'Password must contain at least one number' : ''
+                }
+            };
+        }
 
-        signupForm.addEventListener('submit', async (event) => {
-            event.preventDefault();
-            const fullName = document.getElementById('fullName').value.trim();
-            const username = document.getElementById('username').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value;
-            const confirmPassword = document.getElementById('confirmPassword').value;
-            const mobileNumber = document.getElementById('mobileNumber').value.trim();
-            const nameError = document.getElementById('nameError');
-            const usernameError = document.getElementById('usernameError');
+        // Username validation
+        function validateUsername(username) {
+            const usernameRegex = /^[a-zA-Z0-9_]{3,20}$/;
+            return {
+                isValid: usernameRegex.test(username),
+                message: !usernameRegex.test(username) ? 'Username must be 3-20 characters and contain only letters, numbers, and underscores' : ''
+            };
+        }
 
-            nameError.textContent = '';
-            usernameError.textContent = '';
+        // Initialize form
+        function initSignupForm() {
+            signupForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
 
-            if (!fullName) {
-                nameError.textContent = 'Full name is required.';
-                return;
-            }
-            if (!username) {
-                usernameError.textContent = 'Username is required.';
-                return;
-            }
-            if (password.length < 8) {
-                usernameError.textContent = 'Password must be at least 8 characters.';
-                return;
-            }
-            if (password !== confirmPassword) {
-                usernameError.textContent = 'Passwords do not match.';
-                return;
-            }
+                // Get form values
+                const fullName = document.getElementById('fullName').value.trim();
+                const username = document.getElementById('username').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const mobileNumber = document.getElementById('mobileNumber').value.trim();
 
-            try {
-                const data = await API.post('/api/auth/signup', { fullName, username, email, password, confirmPassword, mobileNumber });
-                API.setToken(data.token);
-                API.setCurrentUser(data.user);
-                window.location.href = 'index.html';
-            } catch (err) {
-                usernameError.textContent = err.message || 'Could not create account';
-            }
-        });
+                // Reset errors
+                nameError.textContent = '';
+                usernameError.textContent = '';
+
+                // Validate full name
+                if (!fullName) {
+                    nameError.textContent = 'Full name is required.';
+                    return;
+                }
+
+                // Validate username
+                const usernameValidation = validateUsername(username);
+                if (!usernameValidation.isValid) {
+                    usernameError.textContent = usernameValidation.message;
+                    return;
+                }
+
+                // Validate password
+                const pwValidation = validatePassword(password);
+                if (!pwValidation.isValid) {
+                    usernameError.textContent = pwValidation.messages.minLength || pwValidation.messages.noUpperCase || pwValidation.messages.noLowerCase || pwValidation.messages.noNumber;
+                    return;
+                }
+
+                // Validate password match
+                if (password !== confirmPassword) {
+                    usernameError.textContent = 'Passwords do not match.';
+                    return;
+                }
+
+                // Show loading state
+                const submitBtn = signupForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Creating...';
+                submitBtn.disabled = true;
+
+                try {
+                    const data = await API.post('/api/auth/signup', { fullName, username, email, password, confirmPassword, mobileNumber });
+                    
+                    // Show success message
+                    signupForm.style.display = 'none';
+                    successMsg.style.display = 'block';
+                    successMsg.textContent = `Account created successfully! ${data.user.username}, welcome to Global Media.`;
+                    
+                    // Redirect to login after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                    
+                } catch (err) {
+                    usernameError.textContent = err.message || 'Could not create account. Username might already be taken.';
+                    submitBtn.textContent = 'Create Account ✨';
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+
+        // Initialize on DOM load
+        document.addEventListener('DOMContentLoaded', initSignupForm);
+
+        // Dark mode toggle
+        function initDarkMode() {
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            if (!darkModeToggle) return;
+            
+            darkModeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                const isDark = document.body.classList.contains('dark-mode');
+                localStorage.setItem('dark-mode', isDark);
+                darkModeToggle.innerHTML = isDark ? '☀️' : '🌙';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initDarkMode);
     </script>
     <script src="theme.js"></script>
 </body>
