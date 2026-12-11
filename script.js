@@ -167,6 +167,21 @@ function createPostElement(post) {
     return postDiv;
 }
 
+// Toggle password visibility
+function togglePassword(inputId) {
+    const input = document.getElementById(inputId);
+    const button = input.nextElementSibling;
+    if (input.type === 'password') {
+        input.type = 'text';
+        button.querySelector('.eye-open').style.display = 'none';
+        button.querySelector('.eye-closed').style.display = 'inline-block';
+    } else {
+        input.type = 'password';
+        button.querySelector('.eye-open').style.display = 'inline-block';
+        button.querySelector('.eye-closed').style.display = 'none';
+    }
+}
+
 // Toggle like
 function toggleLike(event, postId) {
     event.stopPropagation();
