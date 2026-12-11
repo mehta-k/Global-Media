@@ -1,22 +1,32 @@
 function initDarkMode() {
-    const toggle = document.getElementById('darkModeToggle');
-    if (!toggle) return;
+    const toggles = document.querySelectorAll('.dark-mode-toggle');
+    if (!toggles.length) return;
 
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     const savedMode = localStorage.getItem('darkMode');
-    const isDarkMode = savedMode === 'enabled';
+    const isDarkMode = savedMode ? savedMode === 'enabled' : prefersDark;
 
     if (isDarkMode) {
         document.body.classList.add('dark-mode');
-        toggle.textContent = '☀️';
     } else {
         document.body.classList.remove('dark-mode');
-        toggle.textContent = '🌙';
     }
 
-    toggle.addEventListener('click', () => {
-        const enabled = document.body.classList.toggle('dark-mode');
-        localStorage.setItem('darkMode', enabled ? 'enabled' : 'disabled');
-        toggle.textContent = enabled ? '☀️' : '🌙';
+    const updateToggles = () => {
+        const enabled = document.body.classList.contains('dark-mode');
+        toggles.forEach((toggle) => {
+            toggle.textContent = enabled ? '☀️' : '🌙';
+        });
+    };
+
+    updateToggles();
+
+    toggles.forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+            const enabled = document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', enabled ? 'enabled' : 'disabled');
+            updateToggles();
+        });
     });
 }
 

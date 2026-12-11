@@ -39,12 +39,19 @@
         }
 
         .auth-card {
+            position: relative;
             background: var(--bg-primary);
             border-radius: 20px;
             max-width: 420px;
             width: 100%;
             padding: 2rem;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+        }
+
+        .auth-theme-toggle {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
         }
 
         .auth-card h1 {
@@ -214,6 +221,7 @@
 
     <div id="authGate" class="auth-gate" style="display: flex;">
         <div class="auth-card">
+            <button type="button" class="dark-mode-toggle auth-theme-toggle" id="authDarkModeToggle" title="Toggle dark mode">🌙</button>
             <h1>Global Media</h1>
             <p>Login to enter your social feed</p>
             <form id="loginForm" class="auth-form">
